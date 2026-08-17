@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Money Ledger — Finance Vocabulary Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F1E8D3;
+    --paper-2: #E9DEC2;
+    --ink: #20281F;
+    --ink-soft: #5B6355;
+    --rule: #C9BC97;
+    --gold: #A8792B;
+    --card: #FBF6E9;
+    --shadow: rgba(32,40,31,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(32,40,31,0.035) 35px);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ===== Header ===== */
+  .masthead{
+    padding: 46px 6vw 26px;
+    border-bottom: 3px double var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .masthead .brand{
+    display:flex; align-items:baseline; gap:14px;
+  }
+  .masthead h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size: clamp(28px, 4vw, 46px);
+    margin:0;
+    letter-spacing: -0.01em;
+  }
+  .masthead .mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    padding: 3px 8px;
+    letter-spacing: 0.08em;
+  }
+  .masthead .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+  .masthead .tally{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    text-align:right;
+    color: var(--ink-soft);
+    line-height:1.6;
+  }
+  .masthead .tally b{ color: var(--ink); }
+
+  /* ===== Layout ===== */
+  .ledger{
+    display:flex;
+    align-items:flex-start;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 6vw 80px;
+    gap: 0;
+  }
+
+  /* ===== Tabs (binder index) ===== */
+  .tabs{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+    margin-right: -1px;
+    flex-shrink:0;
+    position: sticky;
+    top: 24px;
+  }
+  .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--card);
+    background: var(--tab-color);
+    border: none;
+    cursor:pointer;
+    padding: 14px 10px 14px 16px;
+    width: 168px;
+    text-align:left;
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 2px 5px var(--shadow);
+    opacity: 0.62;
+    transform: translateX(0px);
+    transition: opacity .18s ease, transform .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .tab .num{ font-size:10px; opacity:.85; }
+  .tab .name{ font-family:'Fraunces', serif; font-size:15px; text-transform:none; font-weight:600; letter-spacing:0; }
+  .tab:hover{ opacity: 0.85; }
+  .tab.active{
+    opacity: 1;
+    transform: translateX(-6px);
+    box-shadow: -2px 3px 8px var(--shadow);
+  }
+
+  /* ===== Page (ledger sheet) ===== */
+  .page{
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px var(--shadow);
+    flex: 1;
+    min-width: 0;
+    padding: 38px clamp(20px, 4vw, 52px) 44px;
+    position: relative;
+  }
+  .page::before{
+    content:"";
+    position:absolute; left: 46px; top:0; bottom:0;
+    width:1px; background: rgba(168,121,43,0.25);
+    display:none;
+  }
+  .page-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .page-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size: clamp(22px, 3vw, 30px);
+    margin:0;
+    color: var(--tab-color);
+  }
+  .page-head .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .page-desc{
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 62ch;
+    font-style: italic;
+  }
+
+  .entries{
+    columns: 2 220px;
+    column-gap: 34px;
+  }
+  @media (max-width: 620px){ .entries{ columns: 1; } }
+
+  .entry{
+    display:flex;
+    align-items:baseline;
+    gap: 8px;
+    padding: 6px 0;
+    break-inside: avoid;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .entry .no{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    width: 24px;
+    flex-shrink:0;
+  }
+  .entry .term{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  footer{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color: var(--ink-soft);
+    padding-bottom: 40px;
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width: 780px){
+    .ledger{ flex-direction:column; }
+    .tabs{
+      flex-direction:row;
+      overflow-x:auto;
+      width:100%;
+      position: static;
+      gap:8px;
+      padding-bottom: 6px;
+    }
+    .tab{ width:auto; border-radius:6px; flex-shrink:0; padding:10px 14px; }
+    .tab.active{ transform: translateY(-4px); }
+    .page{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div>
+    <div class="brand">
+      <h1>The Money Ledger</h1>
+      <span class="mark">VOCAB PACK</span>
+    </div>
+    <div class="sub">five accounts · fifty entries each · finance &amp; money terms</div>
+  </div>
+  <div class="tally">
+    ACCOUNTS&nbsp;&nbsp;<b>10</b><br>
+    TOTAL ENTRIES&nbsp;&nbsp;<b>500</b>
+  </div>
+</div>
+
+<div class="ledger">
+  <div class="tabs" id="tabs"></div>
+  <div class="page" id="page"></div>
+</div>
+
+<footer>compiled for personal / educational use · fold along the dotted line</footer>
+
+<script>
+const categories = [
+  {
+    id: "budgeting",
+    name: "Personal Finance & Budgeting",
+    color: "#35624A",
+    desc: "The everyday vocabulary of managing your own money — earning, spending, saving, and planning ahead.",
+    items: ["Budget","Income","Expense","Savings","Emergency Fund","Net Worth","Cash Flow","Debt","Credit Score",
+      "Credit Report","Interest Rate","Compound Interest","Simple Interest","Loan","Mortgage","Rent","Utility Bill",
+      "Subscription","Insurance","Premium","Deductible","Retirement","Pension","401(k)","IRA","Annuity","Inflation",
+      "Deflation","Cost of Living","Discretionary Spending","Fixed Expense","Variable Expense","Paycheck","Salary",
+      "Wage","Bonus","Tax Refund","Tax Bracket","Withholding","Financial Goal","Financial Plan","Sinking Fund",
+      "Zero-Based Budget","50/30/20 Rule","Overdraft","Bankruptcy","Financial Literacy","Money Market",
+      "Net Income","Allowance"]
+  },
+  {
+    id: "banking",
+    name: "Banking & Institutions",
+    color: "#2C4A6E",
+    desc: "How money moves through banks, credit unions, and the systems that hold and transfer it.",
+    items: ["Bank","Credit Union","Checking Account","Savings Account","ATM","Debit Card","Credit Card",
+      "Wire Transfer","Direct Deposit","Bank Statement","Routing Number","Account Number","Online Banking",
+      "Mobile Banking","Teller","Vault","Safe Deposit Box","Overdraft Fee","Minimum Balance","FDIC","Central Bank",
+      "Federal Reserve","Prime Rate","Loan Officer","Mortgage Broker","Investment Bank","Commercial Bank",
+      "Private Bank","Fintech","Digital Wallet","Cashier's Check","Money Order","Cash Deposit","Bank Transfer",
+      "SWIFT Code","IBAN","Bank Reconciliation","Line of Credit","Certificate of Deposit","Bank Fee",
+      "Automatic Payment","Bill Pay","Bank Merger","Bank Charter","Escrow","Trust Account","Joint Account",
+      "Custodial Account","Offshore Account","Bank Holiday"]
+  },
+  {
+    id: "investing",
+    name: "Investing & Stock Market",
+    color: "#A6472B",
+    desc: "Putting money to work — shares, funds, markets, and the language traders live by.",
+    items: ["Stock","Bond","Mutual Fund","ETF","Dividend","Portfolio","Diversification","Bull Market","Bear Market",
+      "Stock Exchange","Broker","Blue Chip Stock","IPO","Market Capitalization","Share","Shareholder","Equity",
+      "Capital Gain","Capital Loss","Volatility","Index Fund","S&P 500","NASDAQ","NYSE","Day Trading",
+      "Short Selling","Margin","Asset Allocation","Risk Tolerance","Yield","P/E Ratio","Bull Trap","Bear Trap",
+      "Stock Split","Buyback","Options","Futures","Hedge Fund","Venture Capital","Angel Investor","REIT",
+      "Commodity","Treasury Bond","Municipal Bond","Corporate Bond","Portfolio Manager","Robo-Advisor",
+      "Dollar-Cost Averaging","Bull Run","Correction"]
+  },
+  {
+    id: "crypto",
+    name: "Cryptocurrency & Digital Assets",
+    color: "#6B3F5C",
+    desc: "The newest ledger of all — decentralized money, tokens, and the tech underneath it.",
+    items: ["Bitcoin","Ethereum","Blockchain","Wallet","Private Key","Public Key","Mining","Altcoin","Token","NFT",
+      "Smart Contract","Exchange","Decentralization","Ledger","Node","Hash","Fork","Stablecoin","DeFi","Staking",
+      "Gas Fee","Market Cap","Whitepaper","ICO","Cold Storage","Hot Wallet","Satoshi","Halving",
+      "Consensus Mechanism","Proof of Work","Proof of Stake","Peer-to-Peer","Cryptography","Digital Signature",
+      "Distributed Ledger","Airdrop","Yield Farming","Liquidity Pool","DAO","Metaverse","Web3","Custodial Wallet",
+      "Non-Custodial Wallet","Seed Phrase","Transaction Fee","Crypto Exchange","Rug Pull","HODL","FOMO",
+      "Regulation"]
+  },
+  {
+    id: "business",
+    name: "Business & Economics",
+    color: "#A8792B",
+    desc: "The bigger picture — how businesses, markets, and economies keep score.",
+    items: ["Supply","Demand","GDP","Inflation","Recession","Monopoly","Competition","Revenue","Profit","Loss",
+      "Overhead","Startup","Entrepreneur","Shareholder","Stakeholder","Merger","Acquisition","Market Share",
+      "Business Plan","Cash Flow Statement","Balance Sheet","Income Statement","Asset","Liability","Equity",
+      "Depreciation","Amortization","Fiscal Year","Tax","Tariff","Trade Deficit","Trade Surplus","Free Market",
+      "Regulation","Subsidy","Outsourcing","Franchise","Corporation","Sole Proprietorship","Partnership","LLC",
+      "Venture Capital","Angel Investment","Economies of Scale","Break-even Point","Supply Chain","Consumer",
+      "Producer","Market Economy","Globalization"]
+  },
+  {
+    id: "cash",
+    name: "Money & Cash",
+    color: "#1F7A5C",
+    desc: "The physical, everyday face of money — bills, coins, and the things we carry it in.",
+    items: ["Dollar Bill","Coin","Wallet","Cash Stack","Money Clip","Purse","Piggy Bank","Gold Coin","Silver Coin",
+      "Bronze Coin","Dollar Sign","Euro Sign","Pound Sign","Yen Sign","Rupee Sign","Banknote","Bundle of Cash",
+      "Money Bag","Treasure Chest","Coin Purse","Change Jar","Pocket Money","Cash Register","Receipt","Paycheck",
+      "Tip Jar","Vending Machine Coins","ATM Cash","Money Envelope","Gift Money","Red Envelope","Allowance Jar",
+      "Coin Roll","Loose Change","Money Rain","Money Fan","Cash Bundle","Rubber-Banded Cash","Money Stack Bundle",
+      "Dollar Coin","Quarter","Dime","Nickel","Penny","Fifty-Dollar Bill","Hundred-Dollar Bill","Foreign Currency",
+      "Coin Stack Tower","Money Umbrella","Cashier Counter"]
+  },
+  {
+    id: "buildings",
+    name: "Bank & Buildings",
+    color: "#4A5568",
+    desc: "The places money lives — branches, vaults, and the architecture of banking.",
+    items: ["Bank Building","Bank Facade","Bank Lobby","Bank Vault","Vault Door","Safe","Safety Deposit Box",
+      "ATM Machine","Bank Counter","Teller Window","Bank Sign","Drive-Thru Bank","Bank Entrance","Bank Column",
+      "University Building","Courthouse Building","City Hall","Skyscraper Bank","Local Branch",
+      "Bank Card Reader","Bank Queue","Security Guard","Bank Camera","Bank Alarm","Cash Machine","Bank Logo",
+      "Bank Ledger Book","Loan Desk","Notary Desk","Bank Manager Desk","Reception Desk","Waiting Area",
+      "Bank Chair Row","Money Transfer Kiosk","Currency Exchange Booth","Safe Deposit Room","Bank Clock",
+      "Marble Column","Revolving Door","Bank Steps","Glass Door Entrance","Bank Umbrella Logo",
+      "Financial District","Wall Street Building","Central Bank Building","Bank Branch Sign","ATM Booth",
+      "Cash Deposit Machine","Bank Interior","Bank Exterior"]
+  },
+  {
+    id: "coins",
+    name: "Coins & Stacks",
+    color: "#C9962C",
+    desc: "Piles, towers, and jars of coins — the most collectible shape money comes in.",
+    items: ["Coin Stack","Gold Coin Pile","Silver Coin Pile","Coin Tower","Coin Jar","Coin Roll","Coin Purse",
+      "Treasure Coins","Pirate Coin Chest","Ancient Coin","Bitcoin Coin","Gold Bar","Gold Bar Stack",
+      "Coin Fountain","Falling Coins","Coin Rain","Coin Scatter","Coin Bag","Piggy Bank with Coins",
+      "Glass Jar of Coins","Coin Slot","Coin Counter Machine","Coin Sorter","Golden Coin Icon","Silver Dollar",
+      "Bronze Token","Poker Chip Stack","Casino Coin","Arcade Token","Vending Coin","Coin on Table",
+      "Coin in Hand","Coin Flip","Two Coins","Three Coin Stack","Coin Pyramid","Coin Bar Chart",
+      "Coin Growth Stack","Coin and Plant","Coin Basket","Coin Wheelbarrow","Coin Cart","Coin Trophy",
+      "Coin Medal","Coin Necklace","Coin Ring","Coin Vault","Money Bin","Scrooge Coin Pool","Coin Drop"]
+  },
+  {
+    id: "shares",
+    name: "Stock & Shares",
+    color: "#B33F3F",
+    desc: "Charts, tickers, and trading-floor icons — the visual language of the market.",
+    items: ["Stock Chart","Candlestick Chart","Bar Chart Up","Line Graph Up","Line Graph Down","Bull Icon",
+      "Bear Icon","Stock Ticker","Trading Screen","Trading Floor","Stock Certificate","Arrow Up Green",
+      "Arrow Down Red","Pie Chart","Portfolio Folder","Briefcase","Laptop Trading","Stock Exchange Building",
+      "Opening Bell","Magnifying Glass Chart","Growth Arrow","Decline Arrow","Stock Board","Ticker Tape",
+      "Trading Desk","Investor Handshake","Stock Certificate Roll","Shareholder Icon","Dividend Coin",
+      "IPO Rocket","Market Bull Statue","Wall Street Sign","Trading App Icon","Watchlist Star",
+      "Stock Alert Bell","Financial Newspaper","Analyst Desk","Stock Report","Percentage Up Icon",
+      "Percentage Down Icon","Volatility Wave","Index Chart","Market Cap Bubble","Trading Chart Screen",
+      "Currency Exchange Chart","Crypto Chart","Forex Chart","Investment Graph","Growth Bar Chart",
+      "Rocket Ship Chart"]
+  },
+  {
+    id: "growth",
+    name: "Savings & Growth",
+    color: "#5C7A3A",
+    desc: "Money that's planted, protected, and left to grow — piggy banks, trees, and nest eggs.",
+    items: ["Piggy Bank","Money Tree","Growing Coin Plant","Savings Jar","Nest Egg","Sprouting Coin",
+      "Safe with Lock","Treasure Vault","Money Plant Pot","Growing Money Stack","Savings Bottle","Coin Sapling",
+      "Financial Growth Chart","Money Seed","Watering Coin Plant","Golden Egg","Money Umbrella Protection",
+      "Shield with Coin","Insurance Shield","Retirement Nest","Family Savings Jar","Kids Piggy Bank",
+      "School Fund Jar","Vacation Fund Jar","House Down Payment Jar","Car Fund Jar","Wedding Fund Jar",
+      "Emergency Fund Box","Goal Jar","Savings Thermometer","Savings Chart Bar","Compound Interest Spiral",
+      "Money Ladder","Money Staircase","Growth Arrow with Coins","Coin Beanstalk","Money Balloon",
+      "Savings Rocket","Piggy Bank with Bandage","Piggy Bank Break","Money Growing Chart",
+      "Financial Freedom Flag","Retirement Umbrella","Golden Nest","Savings Trophy","Coin Ladder Climb",
+      "Money Compass","Long-Term Growth Arrow","Interest Snowball","Wealth Tree"]
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const pageEl = document.getElementById('page');
+
+function renderTabs(activeId){
+  tabsEl.innerHTML = categories.map((c,i) => `
+    <button class="tab ${c.id===activeId ? 'active':''}" style="--tab-color:${c.color}" data-id="${c.id}">
+      <span class="num">${String(i+1).padStart(2,'0')} / 10</span>
+      <span class="name">${c.name}</span>
+    </button>
+  `).join('');
+  tabsEl.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=> renderPage(btn.dataset.id));
+  });
+}
+
+function renderPage(id){
+  const c = categories.find(x=>x.id===id);
+  pageEl.style.setProperty('--tab-color', c.color);
+  pageEl.innerHTML = `
+    <div class="page-head">
+      <h2>${c.name}</h2>
+      <div class="meta">ENTRIES 001–050</div>
+    </div>
+    <p class="page-desc">${c.desc}</p>
+    <div class="entries">
+      ${c.items.map((t,i)=>`
+        <div class="entry">
+          <span class="no">${String(i+1).padStart(2,'0')}</span>
+          <span class="term">${t}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  renderTabs(id);
+}
+
+renderPage(categories[0].id);
+</script>
+
+</body>
+</html>
